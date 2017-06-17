@@ -1,22 +1,25 @@
 On my mill control panel I have an MPG and two rotary switches to select the axis and jog increment. The output from the rotary switches is multiplexed with diodes so that each switch only uses up two inputs on the 7i76 Mesa card. I wrote a LinuxCNC HAL component that demultiplex the switch signals and outputs pins that can be connected directly so the jog-scale and axis enable pins in HAL.
 
-Selector Switches
+## Selector Switches
 
-Multiplexing Diodes
+The switches I used are standard 1-pole 4-throw selector switches. I used some small signal diodes to multiplex the outputs as shown in the schematic below. There is also a truth table with the outputs for the various switch positions.
 
-The switches I used are standard 1-pole 4-throw selector switches. I used some small signal diodes to multiplex the outputs as shown in the schematic below. There is also a truth table with the outputs for the various switch positions. 
+### Multiplexing Diodes
+<img src="http://i.imgur.com/G1GR01a.jpg" width="250">
+ 
 
-Schematic
+### Schematic
+<img src="http://i.imgur.com/ndlJEbc.png" width="500">
 
 
+### Truth Table
 
-Truth Table
-
-Position	Out0	Out1
-1	0	0
-2	1	0
-3	0	1
-4	1	1 
+| Position | Out0 | Out1 |
+| -------- | ---- | ---- |
+| 1 | 0 | 0 |
+| 2 | 1 | 0 |
+| 3 | 0 | 1 |
+| 4 | 1 | 1 | 
 
 ## Decoding the Switches
 
@@ -145,10 +148,8 @@ Send the encoder pulses to each axis jog counts pin. Only the selected axis will
 That is all that is needed to get the MPG going, about as simple as you can get. See the mpg.hal file below for more advanced set up. I would suggest putting the HAL code in the custom.hal file so it will not get over written by one of the configuration wizards.
 
 
-Here are some other LinuxCNC MPG examples:
+## Other LinuxCNC MPG examples:
 
-http://linuxcnc.org/docs/html/examples/mpg.html
-
-http://gnipsel.com/linuxcnc/hardware/mpg.html
-
-http://pico-systems.com/pendant.html
+http://linuxcnc.org/docs/html/examples/mpg.html  
+http://gnipsel.com/linuxcnc/hardware/mpg.html  
+http://pico-systems.com/pendant.html  
