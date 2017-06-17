@@ -1,5 +1,3 @@
-## Introduction
-
 On my mill control panel I have an MPG and two rotary switches to select the axis and jog increment. The output from the rotary switches is multiplexed with diodes so that each switch only uses up two inputs on the 7i76 Mesa card. I wrote a LinuxCNC HAL component that demultiplex the switch signals and outputs pins that can be connected directly so the jog-scale and axis enable pins in HAL.
 
 Selector Switches
