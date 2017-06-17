@@ -101,9 +101,6 @@ If you don't have the LinuxCNC development packages you can install them by sayi
         sudo apt-get install linuxcnc-dev
 
 
-You could also just place the precompiled mpg.ko file found at the bottom of this page in you LinuxCNC components folder.
-
-
 ## MPG HAL File
 
 By using the custom HAL component the MPG.hal file becomes very simple.
