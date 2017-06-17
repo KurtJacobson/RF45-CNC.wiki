@@ -31,7 +31,7 @@ There are ways to demux the axis select signals using existing HAL components. J
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; mpg − 4 axis MPG with multiplexed axis and increment selector switches
 
 ### SYNOPSIS
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; loadrt mpg[count=N|names=name1[,name2...]]
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **loadrt mpg[count**=_N_|**names**=_name1_**[**,_name2..._**]]**
 
 ### FUNCTIONS
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **mpg.**_N_
