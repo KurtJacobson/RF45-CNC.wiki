@@ -88,7 +88,8 @@ There are ways to demux the axis select signals using existing HAL components. J
 
 ## Installing the MPG HAL Component
 
-The mpg.comp file can be downloaded at the bottom of this page. If you have the LinuxCNC development packages the easiest way to install it is to say
+The mpg.comp file can be downloaded [here](https://raw.githubusercontent.com/KurtJacobson/RF45-CNC_conversion/master/LinuxCNC/HAL%20Components/MPG/mpg.comp)  
+If you have the LinuxCNC development packages the easiest way to install it is to say
 
         sudo halcompile --install mpg.comp
 
