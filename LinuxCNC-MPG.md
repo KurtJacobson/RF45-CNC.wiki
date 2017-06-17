@@ -5,7 +5,9 @@ On my mill control panel I have an MPG and two rotary switches to select the axi
 The switches I used are standard 1-pole 4-throw selector switches. I used some small signal diodes to multiplex the outputs as shown in the schematic below. There is also a truth table with the outputs for the various switch positions.
 
 ### Multiplexing Diodes
-<img src="http://i.imgur.com/G1GR01a.jpg" width="250">
+<a href="http://i.imgur.com/G1GR01a.jpg">
+  <img src="http://i.imgur.com/G1GR01a.jpg" width="250">
+</a>
  
 
 ### Schematic
