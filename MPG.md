@@ -1,0 +1,159 @@
+## Introduction
+
+On my mill control panel I have an MPG and two rotary switches to select the axis and jog increment. The output from the rotary switches is multiplexed with diodes so that each switch only uses up two inputs on the 7i76 Mesa card. I wrote a LinuxCNC HAL component that demultiplex the switch signals and outputs pins that can be connected directly so the jog-scale and axis enable pins in HAL.
+
+Selector Switches
+
+Multiplexing Diodes
+
+The switches I used are standard 1-pole 4-throw selector switches. I used some small signal diodes to multiplex the outputs as shown in the schematic below. There is also a truth table with the outputs for the various switch positions. 
+
+Schematic
+
+
+
+Truth Table
+
+Position	Out0	Out1
+1	0	0
+2	1	0
+3	0	1
+4	1	 1 
+
+## Decoding the Switches
+
+There are ways to demux the axis select signals using existing HAL components. Jon Elson has an MPG example on his site that uses the select8 and weighted_sum components for this purpose, but it makes the HAL file unnecessarily cluttered and does not seem like an elegant solution. Since I wanted to learn more about the HAL anyway I wrote a dedicated component that would demux both the axis select and the mpg scale signals.
+
+## MPG HAL Component
+
+**NAME**
+
+mpg − 4 axis MPG with multiplexed axis and increment selector switches
+
+**SYNOPSIS**
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; loadrt mpg[count=N|names=name1[,name2...]]
+
+**FUNCTIONS**
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; mpg.N
+
+**PINS**
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **mpg.**_N_**.axis0** bit in  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Input from out0 of the axis selection switch
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **mpg.**_N_**.axis1** bit in  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Input from out1 of the axis selection switch
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **mpg.**_N_**.scale0** bit in  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Input from out0 of the scale selection switch
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **mpg.**_N_**.scale1** bit in  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Input from out1 of the scale selection switch
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **mpg.**_N_**.mpg_scale** float out  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Outputs selected mpg scale
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **mpg.**_N_**.enable-x** bit out  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; TRUE if x-axis is selected (axis0=FALSE and axis1=FALSE)
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **mpg.**_N_**.enable-y** bit out  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; TRUE if y-axis is selected (axis0=TRUE and axis1=FALSE)
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **mpg.**_N_**.enable-z** bit out  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; TRUE if z-axis is selected (axis0=FALSE and axis1=TRUE)
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **mpg.**_N_**.enable-a** bit out  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; TRUE if a-axis is selected (axis0=TRUE and axis1=TRUE)
+
+### PARAMETERS
+
+
+mpg.N.mpg-scale1 float rw (default: .01)
+Desired jog scale for first increment switch position
+mpg.N.mpg-scale2 float rw (default: .001)
+Desired jog scale for second increment switch position
+mpg.N.mpg-scale3 float rw (default: .0001)
+Desired jog scale for third increment switch position
+mpg.N.mpg-scale4 float rw (default: .00001)
+Desired jog scale for fourth increment switch position
+mpg.N.mpg_pulses s32 rw (default: 4)
+Number of pulses per MPG detent
+LICENSE
+
+
+GPL
+
+
+Installing the MPG HAL Component
+
+The mpg.comp file can be downloaded at the bottom of this page. If you have the LinuxCNC development packages the easiest way to install it is to say
+
+        sudo halcompile --install mpg.comp
+
+while in the directory where mpg.comp is located.
+
+
+If you don't have the LinuxCNC development packages you can install them by saying
+
+        sudo apt-get install linuxcnc-dev
+
+
+You could also just place the precompiled mpg.ko file found at the bottom of this page in you LinuxCNC components folder.
+
+
+MPG HAL File
+
+By using the custom HAL component the MPG.hal file becomes very simple.
+
+
+Load the mpg componend and add it to the servo thread.
+loadrt mpg
+addf mpg.0 servo-thread
+
+Connect the axis select switch signals to the appropriate HAL pins. I am using a Meas 5i25-7i76 combo and have the switch connected to pins 4 and 5 on TB6, if you are using a parport you will need to use the appropriate pin names.
+net axis1 mpg.0.axis0 <= hm2_5i25.0.7i76.0.0.input-04
+net axis2 mpg.0.axis1 <= hm2_5i25.0.7i76.0.0.input-05
+
+Connect the enable pins from the the hal component to the axis enable pins. 
+
+net mpg-x axis.x.jog-enable <= mpg.0.enable-x
+net mpg-y axis.y.jog-enable <= mpg.0.enable-y
+net mpg-z axis.z.jog-enable <= mpg.0.enable-z
+net mpg-a axis.a.jog-enable <= mpg.0.enable-a
+
+Connect the mpg scale select switch signals to the appropriate HAL pins. Again, you will probably need to chance the pin names to match the pins you have the switch connected to.
+
+net scale1 mpg.0.scale0 <= hm2_5i25.0.7i76.0.0.input-06
+net scale2 mpg.0.scale1 <= hm2_5i25.0.7i76.0.0.input-07
+
+Connect the mpg scale output pin form the HAL component to each axis jog scale pin.
+
+net mpg-scale <= mpg.0.mpg-scale
+net mpg-scale => axis.x.jog-scale
+net mpg-scale => axis.y.jog-scale
+net mpg-scale => axis.z.jog-scale
+net mpg-scale => axis.a.jog-scale
+
+Send the encoder pulses to each axis jog counts pin. Only the selected axis will move.
+
+net encoder-counts <= hm2_5i25.0.encoder.00.count
+net encoder-counts => axis.x.jog-counts
+net encoder-counts => axis.y.jog-counts
+net encoder-counts => axis.z.jog-counts
+net encoder-counts => axis.a.jog-counts
+
+That is all that is needed to get the MPG going, about as simple as you can get. See the mpg.hal file below for more advanced set up. I would suggest putting the HAL code in the custom.hal file so it will not get over written by one of the configuration wizards.
+
+
+Here are some other LinuxCNC MPG examples:
+
+http://linuxcnc.org/docs/html/examples/mpg.html
+
+http://gnipsel.com/linuxcnc/hardware/mpg.html
+
+http://pico-systems.com/pendant.html
+
+
+
