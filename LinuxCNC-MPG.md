@@ -146,7 +146,7 @@ Send the encoder pulses to each axis jog counts pin. Only the selected axis will
         net encoder-counts => axis.z.jog-counts
         net encoder-counts => axis.a.jog-counts
 
-That is all that is needed to get the MPG going, about as simple as you can get. See the mpg.hal file below for more advanced set up. I would suggest putting the HAL code in the custom.hal file so it will not get over written by one of the configuration wizards.
+That is all that is needed to get the MPG going, about as simple as it can get. If you use of on the configuration wizards I would suggest putting the HAL code in custom.hal so it will not get over written. If not I would put the code in its own file and add a line to the [HAL] section of the INI. You can find my complete mpg.hal file [here](https://raw.githubusercontent.com/KurtJacobson/RF45_config/master/mpg.hal)
 
 
 ## Other LinuxCNC MPG examples:
