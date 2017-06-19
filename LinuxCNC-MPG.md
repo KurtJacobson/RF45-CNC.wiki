@@ -25,7 +25,7 @@ The switches I used are standard 1-pole 4-throw selector switches. I used some s
 
 ## Decoding the Switches
 
-There are ways to demux the axis select signals using existing HAL components. Jon Elson has an MPG example on his site that uses the select8 and weighted_sum components for this purpose, but it makes the HAL file unnecessarily cluttered and does not seem like an elegant solution. Since I wanted to learn more about the HAL anyway I wrote a dedicated component that would demux both the axis select and the mpg scale signals.
+There are ways to demux the axis select signals using existing HAL components. Jon Elson has an MPG example on [his site](http://pico-systems.com/pendant.html) that uses the select8 and weighted_sum components for this purpose, but it makes the HAL file unnecessarily cluttered and does not seem like an elegant solution. Since I wanted to learn more about the HAL anyway I wrote a dedicated component that would demux both the axis select and the mpg scale signals.
 
 ## MPG HAL Component
 
