@@ -25,7 +25,7 @@ The switches I used are standard 1-pole 4-throw selector switches. I used some s
 
 ## Decoding the Switches
 
-There are ways to demux the axis select signals using existing HAL components. Jon Elson has an MPG example on [his site](http://pico-systems.com/pendant.html) that uses the select8 and weighted_sum components for this purpose, but it makes the HAL file unnecessarily cluttered and does not seem like an elegant solution. Since I wanted to learn more about the HAL anyway I wrote a dedicated component that would demux both the axis select and the mpg scale signals.
+There are several ways to demux the selector switch signals using existing HAL components. Jon Elson has an MPG example on [his site](http://pico-systems.com/pendant.html) that uses the select8 and weighted_sum components for this purpose. While this approach works, it results in a cluttered HAL file and does not seem very elegant. Since I wanted to learn more about the HAL anyway I wrote a dedicated component to make setting up the MPG as simple as possible.
 
 ## MPG HAL Component
 
@@ -90,7 +90,8 @@ There are ways to demux the axis select signals using existing HAL components. J
 
 ## Installing the MPG HAL Component
 
-The mpg.comp file can be downloaded [here](https://raw.githubusercontent.com/KurtJacobson/RF45-CNC_conversion/master/LinuxCNC/HAL%20Components/MPG/mpg.comp)  
+The mpg.comp file can be downloaded [here](https://raw.githubusercontent.com/KurtJacobson/RF45-CNC_conversion/master/LinuxCNC/HAL%20Components/MPG/mpg.comp).
+
 If you have the LinuxCNC development packages the easiest way to install it is to say
 
         sudo halcompile --install mpg.comp
