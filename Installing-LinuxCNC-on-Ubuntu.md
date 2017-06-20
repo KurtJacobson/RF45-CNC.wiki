@@ -118,8 +118,11 @@ Run the following to bring the machine up to date with the latest packages in Ub
 Add the LinuxCNC Archive Signing Key to your apt keyring by running  
 ```sudo apt-key adv --keyserver hkp://keys.gnupg.net --recv-key 3cb9fd148f374fef```
 
+**NOTE** Several people have reported that they could not successfully add the signing key using the above command. If you have this problem see "Alternate ways to add Signing Key" at the bottom of this page.
+
 Add a new apt source  
 ```sudo add-apt-repository "deb http://linuxcnc.org/ precise base 2.7-rtai"```
+
 
 Fetch the package list from linuxcnc.org.  
 ```sudo apt-get update```
@@ -167,10 +170,30 @@ Restart and run ```uname -r``` again to make sure the machine booted with 3.4-9-
 
 ### Install LinuxCNC
 
-Run  
+To install Run  
 ```sudo apt-get install linuxcnc```
 
+## Alternate Methods
+
+### Installing as Run in Place
+
+Running ```sudo apt-get install linuxcnc``` will install the latest LinuxCNC release, currently 2.7.9. However, there are times when it is necessary or desirable to have the very latest version of LinuxCNC. For example, Hazzy requires LinuxCNC 2.8, which has not yet been released. Although it is possible to install 2.8 from the build bot I find it much more convenient to build from source and use LinuxCNC as Run in Place. The advantage of Run in Place is that it is possible to have multiple versions installed at the same time and be able to switch between them as needed. Here is an excellent tutorial for and RIP installation: http://www.wiki.eusurplus.com/index.php?title=LinuxCNC_Run_In_Place
 
 
 
-References: http://linuxcnc.org/docs/2.7/html/getting-started/getting-linuxcnc.html
+### Adding a Signing Key
+
+I don't know much about these things, but a I have read that a firewall might cause adding the Signing Key to fail. If so maybe this line which forces it to use port 80 will work.  
+```sudo apt-key adv --keyserver hkp://keys.gnupg.net:80 --recv-key 3cb9fd148f374fef```
+
+
+If still no joy you could get the signing key manually here: http://pgp.mit.edu  
+Enter [```0x3cb9fd148f374fef```](http://pgp.mit.edu/pks/lookup?op=get&search=0x3CB9FD148F374FEF) in the search field and it should return a link to the key. Open the link (there might be more than one, any should do) and copy everything but the heading at the top to a file and name it something, key.txt, I don't think it maters.
+
+Assuming the file is on the Desktop open a terminal and cd to the Desktop (cd Desktop). Then say  
+```sudo apt-key add key.txt```
+
+That should work, in theory, but I have not tested it. Let me know if there is a better method, or better yet, edit this wiki to include it!
+
+## References
+http://linuxcnc.org/docs/2.7/html/getting-started/getting-linuxcnc.html
