@@ -16,12 +16,12 @@ The switches I used are standard 1-pole 4-throw selector switches. I used some s
 
 ### Truth Table
 
-| Position | Out0 | Out1 |
-| -------- | ---- | ---- |
-| 1 | 0 | 0 |
-| 2 | 1 | 0 |
-| 3 | 0 | 1 |
-| 4 | 1 | 1 | 
+| Axis | Position | Out0 | Out1 |
+| ---- | -------- | ---- | ---- |
+| X | 1 | 0 | 0 |
+| Y | 2 | 1 | 0 |
+| Z | 3 | 0 | 1 |
+| A | 4 | 1 | 1 | 
 
 ## Decoding the Switches
 
