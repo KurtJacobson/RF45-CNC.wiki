@@ -103,7 +103,7 @@ If you don't have the LinuxCNC development packages you can install them by sayi
 
         sudo apt-get install linuxcnc-dev
 
-**Note** _If you would like to use my mpg HAL comp with and an older version of LinuxCNC (PathPilot?) you might have trouble finding and installing linuxcnc-dev. I have compiled versions of the component that will most like work, just let me know what you need by opening an Issue and I will see what I can do._
+**Note** _If you would like to use my mpg HAL comp with an older version of LinuxCNC (PathPilot?) you might have trouble finding and installing linuxcnc-dev. I have compiled versions of the component that will most like work, just let me know what you need by opening an Issue and I will see what I can do._
 
 ## MPG HAL File
 
