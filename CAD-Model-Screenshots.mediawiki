@@ -1,0 +1,50 @@
+=== Complete Assembly ===
+{|
+| [[https://i.imgur.com/ZIVQONIl.png]]
+| [[https://i.imgur.com/aGlonsyl.png]]
+|-
+|Front
+|Back
+|-
+|}
+{|
+| [[https://i.imgur.com/ifwSu5cl.png]]
+|-
+| Worm's-eye view
+|}
+
+=== X-Axis Detail ===
+{|
+| [[https://i.imgur.com/zeuiWtml.jpg]]
+|-
+| X-Axis ball nut to saddle
+|}
+{|
+| [[https://i.imgur.com/sFoiviIl.png]]
+|-
+| X-Axis ball screw to table
+|}
+
+=== Y-Axis Detail ===
+{|
+| [[https://i.imgur.com/hUnOQuNl.png]]
+|-
+| Y-Axis cross-section
+|}
+{|
+| [[https://i.imgur.com/BawMzDgl.png]]
+|-
+| Y-Axis screw detail
+|}
+
+=== Z-Axis Detail ===
+{|
+| [[https://i.imgur.com/AZEb7bUl.png]]
+|-
+| Z-Axis cross-section
+|}
+{|
+| [[https://i.imgur.com/WGZSfEFl.png]]
+|-
+| Z-Axis with gas strut counter balance
+|}
