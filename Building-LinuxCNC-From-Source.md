@@ -1,6 +1,6 @@
 ## Introduction
 
-These are to steps needed to build a Run In Place **(RIP)** version of LinuxCNC from source.  This is the best way to try out the LinuxCNC development branches as it does not effect your installed version of LinuxCNC.  It is also the only reasonable way to install LinuxCNC if you are planning to make any modifications to the source.
+These are to steps needed to build a Run In Place **(RIP)** version of LinuxCNC from source.  This is the best way to try out the LinuxCNC development branches as it does not effect any installed version of LinuxCNC.  RIP also makes it very easy to rebuild LinuxCNC to include any modifications to the source.  If you have modified a file, simply run `make` in the src directory to compile the changes.
 
 ## Building LinuxCNC
 
