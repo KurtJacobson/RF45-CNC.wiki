@@ -1,21 +1,28 @@
 ## Introduction
 
-These are to steps needed to build a Run In Place **(RIP)** version of LinuxCNC from source.  This is the best way to try out the LinuxCNC development branches as it does not effect any installed version of LinuxCNC.  RIP also makes it very easy to rebuild LinuxCNC to include any modifications to the source.  If you have modified a file, simply run `make` in the src directory to compile the changes.
+These are to steps needed to build a Run-In-Place **(RIP)** version of LinuxCNC from source.  This is the best way to try out the LinuxCNC development branches as it does not effect any installed version of LinuxCNC.  RIP also makes it very easy to rebuild LinuxCNC to include any modifications to the source.  If you have modified a file, simply run `make` in the src directory to compile the changes. Only the modified files will be re-compiled, so it should make fast allowing for rapid iteration of changes.
 
 ## Building LinuxCNC
 
 ### Get the source code
-Open a terminal were you would like to build LinuxCNC.  
-I use `~/sources`, to keep things neat, but you can put it wherever you like. Then say  
+Open a terminal where you would like to build LinuxCNC. I use `~/sources`, to keep things neat, but you can put it wherever you like. Then clone the [LinuxCNC](https://github.com/LinuxCNC/linuxcnc) repository by saying
 
-`$ git@github.com:LinuxCNC/linuxcnc.git linuxcnc-dev`  
+`$ git clone git@github.com:LinuxCNC/linuxcnc.git linuxcnc-dev`
+
+Then enter the new directory
+
+`$ cd linuxcnc-dev`  
+
+The default branch is `master` (2.8~pre). To build another branch you have to switch to it. For example, to build current stable (2.7) you would first fetch (download) and then switch to the 2.7 branch by saying
+
+`$ git fetch origin 2.7`  
+`$ git checkout 2.7`  
 
 ### Configure
-`$ cd linuxcnc-dev`  
+Next configure how the code should be compiled. You should configure for `uspace` when compiling for vanilla and Preempt-RT kernels, if you are running an RTAI kernel than use `-r` instead.
+
 `$ cd debian`  
 `$ ./configure uspace`  
-
-`uspace` works for machines with vanilla kernels and Preempt-RT, if you are running an RTAI kernel than use `-r` instead.
 
 ### Install build dependencies
 `$ cd ..`  
@@ -40,9 +47,8 @@ Allow access to hardware
 
 ## Running LinuxCNC
 ### Setup the RIP environment
-You need to run this each time you open a new terminal.  
 `$ . ../scripts/rip-environment`  
-
+You need to run this each time you open a new terminal.
 
 ### Launch LinuxCNC   
 `$ linuxcnc`  
