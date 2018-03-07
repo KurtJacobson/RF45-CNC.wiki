@@ -34,7 +34,7 @@ Copy/paste each of the build deps then install with
 Check deps again  
 `$ dpkg-checkbuilddeps`  
 
-Repeat until checkbuilddeps does not print anything
+Repeat until all of the dependencies are installed
 
 ### Configure
 `$ cd src`  
