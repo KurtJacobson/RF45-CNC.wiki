@@ -28,11 +28,13 @@ Next configure how the code should be compiled. You should configure for `uspace
 `$ cd ..`  
 `$ dpkg-checkbuilddeps`
 
-Copy/paste any list of build deps then install with  
-`$ sudo apt-get install "list of deps"`  
+Copy/paste each of the build deps then install with  
+`$ sudo apt-get install <dep-name>`  
 
 Check deps again  
 `$ dpkg-checkbuilddeps`  
+
+Repeat until checkbuilddeps does not print anything
 
 ### Configure
 `$ cd src`  
