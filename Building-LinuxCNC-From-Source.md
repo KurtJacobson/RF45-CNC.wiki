@@ -14,7 +14,7 @@ If you do not already have git, install it by saying
 ### Get the source code
 Open a terminal where you would like to build LinuxCNC. I use `~/sources`, to keep things neat, but you can put it wherever you like. Then clone the [LinuxCNC](https://github.com/LinuxCNC/linuxcnc) repository by saying
 
-`$ git clone git@github.com:LinuxCNC/linuxcnc.git linuxcnc-dev`
+`$ git clone https://github.com/LinuxCNC/linuxcnc.git linuxcnc-dev`
 
 Then enter the new directory
 
