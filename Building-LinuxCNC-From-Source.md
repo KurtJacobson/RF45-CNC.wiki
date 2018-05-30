@@ -4,7 +4,7 @@ These are the steps to build a Run-In-Place **(RIP)** version of LinuxCNC from s
 
 ## Install git
 
-If you have not already have git, install it by saying
+If you do not already have git, install it by saying
 
 `$ sudo apt-get install git
 
